@@ -1,0 +1,81 @@
+@model List<StudentPredictionApp.Models.Student>
+
+@{
+    ViewData["Title"] = "All Predictions";
+    var total = Model.Count;
+    var risk = Model.Count(x => x.PredictedScore < 50);
+    var safe = total - risk;
+}
+
+<div class="container mt-5">
+
+  
+    <div class="row text-center mb-4">
+        <div class="col-md-4">
+            <div class="card shadow p-3 bg-primary text-white">
+                <h4>Total Students</h4>
+                <h2>@total</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-3 bg-danger text-white">
+                <h4>At Risk</h4>
+                <h2>@risk</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-3 bg-success text-white">
+                <h4>Safe Students</h4>
+                <h2>@safe</h2>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card shadow-lg p-4">
+        <h3 class="mb-3">📊 All Student Predictions</h3>
+
+        <table class="table table-bordered table-hover text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Study</th>
+                    <th>Attendance</th>
+                    <th>Previous</th>
+                    <th>Sleep</th>
+                    <th>Predicted</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>@s.StudyHours</td>
+                        <td>@s.Attendance</td>
+                        <td>@s.PreviousScore</td>
+                        <td>@s.SleepHours</td>
+                        <td>@s.PredictedScore.ToString("F1")</td>
+
+                        <td>
+                            @if (s.PredictedScore < 50)
+                            {
+                                <span class="badge bg-danger">At Risk ⚠️</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Safe ✅</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <a href="/Home/AtRiskList" class="btn btn-danger mt-3">
+            View At-Risk Students
+        </a>
+    </div>
+</div>
